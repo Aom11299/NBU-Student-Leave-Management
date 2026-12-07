@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBU | ระบบลาเรียนออนไลน์</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap');
+:root{--navy:#21106f;--purple:#34208d;--gold:#f1c84b;--ink:#20243a;--muted:#72788b;--line:#e5e7ef;--bg:#f4f5fa;--white:#fff;--blue:#315bd6;--green:#16865b;--orange:#c77b11;--red:#c83e4d}
+*{box-sizing:border-box}body{margin:0;font-family:'Sarabun',sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top-banner{height:116px;background:radial-gradient(circle at 72% 25%,#7865ce 0 1px,transparent 3px),linear-gradient(115deg,#17095e,#30208e 60%,#17105b);color:white;position:relative;overflow:hidden;border-bottom:4px solid var(--gold)}
+.top-banner:before{content:"";position:absolute;inset:0;background-image:linear-gradient(25deg,transparent 49.6%,#ffffff22 50%,transparent 50.4%),linear-gradient(155deg,transparent 49.6%,#ffffff20 50%,transparent 50.4%);background-size:180px 90px;opacity:.7}
+.banner-inner{max-width:1280px;height:100%;margin:auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:relative}
+.brand{font-family:'Prompt';font-size:29px;line-height:1;font-weight:500;letter-spacing:1px}.brand small{display:block;font:11px 'Sarabun';letter-spacing:1px;margin-left:3px}.banner-title{text-align:right;font-family:'Prompt';font-size:22px;font-weight:600}
+.subbar{height:38px;background:#393939;color:#fff}.subbar .inner{max-width:1280px;margin:auto;padding:7px 25px;font-size:14px;display:flex;justify-content:space-between}
+.shell{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 154px);background:#fff;box-shadow:0 4px 22px #16104712}
+.sidebar{background:#f0f0f0;border-right:1px solid #c9c9c9;padding:0 0 24px}.side-head{background:#393939;color:white;padding:10px 16px;font-weight:600}.side-user{padding:12px 15px;border-bottom:1px solid #ddd;font-size:13px;color:#555}.navbtn{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #ddd;background:transparent;padding:12px 16px;color:#282828;font-size:14px}.navbtn:hover,.navbtn.active{background:#e3e8fb;color:#25117b;font-weight:600}.navbtn .count{float:right;background:#dce4ff;color:#263d9b;border-radius:20px;padding:0px 8px;font-size:12px}
+.main{padding:28px 34px;min-width:0}.welcome{font-family:'Prompt';color:#d58a14;font-size:22px;font-weight:600;margin:0 0 8px}.muted{color:var(--muted)}.page-title{font-family:'Prompt';font-size:23px;font-weight:600;margin:0 0 5px}.page-sub{color:var(--muted);margin:0 0 22px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px #1c24500a}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0}.stat{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}.stat .num{font:600 28px 'Prompt';margin-top:7px}.stat .label{color:var(--muted);font-size:13px}.stat .ico{font-size:20px}
+.btn{border:0;border-radius:8px;padding:10px 17px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px}.primary{background:var(--navy);color:white}.primary:hover{background:#3924a0}.secondary{background:#eef0f8;color:#333}.success{background:var(--green);color:white}.danger{background:var(--red);color:white}.outline{background:white;border:1px solid #cfd3e1;color:#34384a}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.notice{border-radius:9px;padding:12px 15px;background:#f1f5ff;border:1px solid #dce5ff;color:#344b96;font-size:14px;margin-bottom:16px}.notice.warn{background:#fff8e9;border-color:#f6e2b5;color:#8b5a0b}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-weight:600;font-size:14px}.req{color:#c83e4d}.field input,.field select,.field textarea{width:100%;border:1px solid #ccd1df;border-radius:7px;padding:10px 11px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#6554c4;box-shadow:0 0 0 3px #6554c41a}.field textarea{min-height:95px;resize:vertical}.inline{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.choice{display:inline-flex;align-items:center;gap:7px;font-weight:400!important}.choice input{width:auto}.section-label{font-family:'Prompt';font-weight:600;color:#2b216e;border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 14px}.form-section{margin-bottom:24px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f7f8fc;color:#5d6272;font-weight:600}.status{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600}.pending{background:#fff2d7;color:#9b6508}.approved{background:#dcf5e9;color:#14734d}.rejected{background:#ffe4e7;color:#a62c3b}.cancelled{background:#eceef3;color:#606575}
+.hidden{display:none!important}.empty{text-align:center;padding:35px;color:#777}.steps{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}.step{background:#f0f1f6;color:#777;padding:7px 12px;border-radius:20px;font-size:13px}.step.active{background:#e8e4ff;color:#35218e;font-weight:600}
+.doc{background:#fff;border:1px solid #d6d6d6;padding:34px 42px;max-width:850px;margin:0 auto;color:#111;font-family:'Sarabun',serif;box-shadow:0 5px 24px #0000000b}.doc-head{text-align:center;margin-bottom:20px}.doc-head strong{display:block;color:#182d79;font-size:19px}.doc-head span{font-size:16px}.docline{border-bottom:1px dotted #555;display:inline-block;min-width:90px;padding:0 5px;min-height:22px}.docrow{margin:11px 0;line-height:1.9}.doc-section{border-top:1px solid #444;margin-top:24px;padding-top:12px}.approval-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.approval-box{min-height:145px}.approval-box.wide{grid-column:1/-1;min-height:115px}.approval-box h4{margin:0 0 9px}.approval-box p{border-bottom:1px dotted #555;min-height:25px;margin:0 0 8px}.doc-actions{max-width:850px;margin:15px auto 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calday{border:1px solid var(--line);min-height:75px;border-radius:7px;padding:6px;font-size:13px}.calday.head{min-height:auto;background:#f6f7fb;text-align:center;font-weight:600}.calday.today{border-color:#6554c4;background:#f3f0ff}.event{display:block;background:#fff0cf;color:#875a0b;border-radius:4px;padding:2px 4px;font-size:11px;margin-top:4px;white-space:normal}
+.login-wrap{max-width:500px;margin:45px auto}.login-card{border:1px solid #cbd6e7;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px #1d165014}.login-head{background:linear-gradient(#e9f3ff,#c8def6);text-align:center;padding:12px;font-weight:700}.login-body{padding:25px 30px}.login-row{display:grid;grid-template-columns:115px 1fr;align-items:center;gap:12px;margin:14px 0}.login-row input{border:1px solid #aebbd0;border-radius:20px;padding:10px 14px}.login-footer{text-align:center;margin-top:20px}
+footer{text-align:center;color:#8a8d99;padding:18px;font-size:12px}
+@media(max-width:800px){.shell{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid #ddd}.main{padding:20px 16px}.stats{grid-template-columns:repeat(2,1fr)}.banner-title{font-size:15px}.brand{font-size:22px}.field-grid{grid-template-columns:1fr}.doc{padding:20px 16px}.approval-grid{grid-template-columns:1fr}.approval-box.wide{grid-column:auto}.subbar .inner{padding:7px 12px}}
+@media print{body{background:white}.top-banner,.subbar,.sidebar,.main>h1,.main>.page-sub,.doc-actions,footer{display:none!important}.shell{display:block;box-shadow:none}.main{padding:0}.doc{border:0;box-shadow:none;max-width:none;padding:15mm}.doc-actions{display:none!important}}
+</style>
+</head>
+<body>
+<header class="top-banner"><div class="banner-inner"><div class="brand">NORTH<br>BANGKOK<small>UNIVERSITY | มหาวิทยาลัยนอร์ทกรุงเทพ</small></div><div class="banner-title">ระบบบริการการศึกษา<br><span style="font-size:12px;font-weight:400">STUDENT LEAVE MANAGEMENT</span></div></div></header>
+<div class="subbar"><div class="inner"><span id="topCaption">หน้าหลัก</span><span>🇹🇭 ภาษาไทย　⌄</span></div></div>
+<div class="shell">
+<aside class="sidebar">
+  <div class="side-head">เมนูหลัก</div>
+  <div id="sideUser" class="side-user hidden"></div>
+  <nav id="navPublic">
+    <button class="navbtn active" data-page="home">หน้าหลัก</button>
+    <button class="navbtn" data-page="login">เข้าสู่ระบบ</button>
+    <button class="navbtn" data-page="manual">ดาวน์โหลดคู่มือการลาเรียน</button>
+  </nav>
+  <nav id="navStudent" class="hidden">
+    <button class="navbtn active" data-page="dashboard">หน้าหลัก</button>
+    <button class="navbtn" data-page="leave">ลาเรียน</button>
+    <button class="navbtn" data-page="status">สถานะการลาเรียน <span id="badgeStatus" class="count hidden">1</span></button>
+    <button class="navbtn" data-page="calendar">ปฏิทิน <span id="badgeCalendar" class="count hidden">!</span></button>
+    <button class="navbtn" data-page="days">จำนวนวันลาเรียน <span id="badgeDays" class="count hidden">!</span></button>
+    <button class="navbtn" data-page="logout" style="color:#a33">ออกจากระบบ</button>
+  </nav>
+</aside>
+<main class="main">
+<section id="page-home">
+  <div class="welcome">ยินดีต้อนรับสู่ระบบบริการการศึกษา</div>
+  <div class="card" style="background:#f9fbff">
+    <h2 style="font-family:Prompt;color:#25127d;margin:0 0 8px">ระบบลาเรียนออนไลน์</h2>
+    <p>มหาวิทยาลัยนอร์ทกรุงเทพ</p>
+    <p class="muted">ระบบสำหรับยื่นคำร้องลาป่วยและลากิจ ติดตามสถานะ และจัดเก็บเอกสารใบลาเรียนในรูปแบบดิจิทัล</p>
+    <button class="btn primary" onclick="showPage('login')">เข้าสู่ระบบ →</button>
+  </div>
+  <div class="card"><h3 class="section-label">ข่าวประชาสัมพันธ์</h3><p>ยื่นคำร้องลาเรียนผ่านระบบออนไลน์ได้ โดยกรอกข้อมูลให้ครบถ้วนและตรวจสอบเอกสารก่อนส่งคำร้อง</p><p class="muted">หมายเหตุ: Prototype นี้ใช้ข้อมูลตัวอย่าง ไม่เชื่อมต่อฐานข้อมูลมหาวิทยาลัย</p></div>
+</section>
+<section id="page-login" class="hidden">
+  <div class="login-wrap"><div class="login-card"><div class="login-head">กรุณาเข้าสู่ระบบด้วยอีเมลมหาวิทยาลัย</div><div class="login-body">
+    <div class="login-row"><label>อีเมล</label><input id="loginEmail" type="email" placeholder="ชื่อผู้ใช้@northbkk.ac.th"></div>
+    <div class="login-row"><label>รหัสผ่าน</label><input id="loginPassword" type="password" placeholder="รหัสผ่านใดก็ได้สำหรับ Prototype"></div>
+    <div id="loginError" style="color:#c33;text-align:center;font-size:13px"></div>
+    <div class="login-footer"><button class="btn primary" onclick="login()">เข้าสู่ระบบ</button></div>
+    <p class="muted" style="font-size:12px;text-align:center;margin-top:18px">Prototype: ใช้อีเมลที่ลงท้ายด้วย @northbkk.ac.th และรหัสผ่านใดก็ได้</p>
+  </div></div></div>
+</section>
+<section id="page-manual" class="hidden">
+  <h1 class="page-title">ดาวน์โหลดคู่มือการลาเรียน</h1><p class="page-sub">คู่มือการใช้งานระบบลาเรียนออนไลน์</p>
+  <div class="card"><h3>ขั้นตอนการยื่นคำร้อง</h3><ol><li>เข้าสู่ระบบด้วยอีเมลมหาวิทยาลัย</li><li>เลือกเมนูลาเรียนและกรอกข้อมูลให้ครบถ้วน</li><li>ตรวจสอบแบบฟอร์มก่อนส่งเข้าระบบ</li><li>ติดตามผลการพิจารณาที่เมนูสถานะการลาเรียน</li><li>เมื่ออนุมัติแล้ว สามารถดาวน์โหลดเอกสารใบลาเรียนได้</li></ol><button class="btn outline" onclick="downloadManual()">ดาวน์โหลดคู่มือ (HTML)</button></div>
+</section>
+<section id="page-dashboard" class="hidden">
+  <div class="welcome">ยินดีต้อนรับเข้าสู่ระบบบริการการศึกษา</div><p class="muted" id="welcomeName"></p>
+  <div class="grid stats">
+    <div class="stat"><div class="ico">📝</div><div class="label">คำร้องทั้งหมด</div><div class="num" id="statAll">0</div></div>
+    <div class="stat"><div class="ico">⏳</div><div class="label">รออนุมัติ</div><div class="num" id="statPending">0</div></div>
+    <div class="stat"><div class="ico">✓</div><div class="label">อนุมัติแล้ว</div><div class="num" id="statApproved">0</div></div>
+    <div class="stat"><div class="ico">📅</div><div class="label">วันลาที่ได้รับอนุมัติ</div><div class="num" id="statDays">0</div></div>
+  </div>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0">รายการคำร้องล่าสุด</h3><button class="btn primary" onclick="showPage('leave')">＋ ยื่นคำร้องลาเรียน</button></div><div id="recentList" class="empty">ยังไม่มีรายการคำร้อง</div></div>
+  <div class="notice">💡 หลังส่งคำร้องแล้ว สามารถติดตามสถานะและผลการพิจารณาได้จากเมนูด้านซ้าย</div>
+</section>
+<section id="page-leave" class="hidden">
+  <h1 class="page-title">ยื่นคำร้องลาเรียน</h1><p class="page-sub">กรอกข้อมูลตามแบบฟอร์มใบลาเรียน NBU-F-21-019</p>
+  <div class="steps"><span class="step active">1 กรอกข้อมูล</span><span class="step">2 ตรวจสอบแบบฟอร์ม</span><span class="step">3 ส่งคำร้อง</span></div>
+  <div class="notice">ข้อมูลนักศึกษาบางส่วนสามารถกรอกอัตโนมัติได้ในระบบจริง แต่ใน Prototype นี้สามารถแก้ไขข้อมูลตัวอย่างได้</div>
+  <form id="leaveForm" novalidate>
+    <div class="card form-section"><h3 class="section-label">ข้อมูลคำร้อง</h3><div class="field-grid">
+      <div class="field"><label>วัน เดือน ปี พ.ศ. <span class="req">*</span></label><input id="requestDate" required type="date"></div>
+      <div class="field"><label>เรื่องลา <span class="req">*</span></label><div class="inline"><label class="choice"><input type="radio" name="leaveType" value="ลาป่วย" required> ลาป่วย</label><label class="choice"><input type="radio" name="leaveType" value="ลากิจ"> ลากิจ</label></div></div>
+      <div class="field"><label>ชื่อ–นามสกุลอาจารย์ผู้สอน <span class="req">*</span></label><input id="teacher" required placeholder="ชื่อ นามสกุลอาจารย์"></div>
+      <div class="field"><label>สอนวิชา <span class="req">*</span></label><input id="course" required placeholder="รหัสวิชา / ชื่อวิชา"></div>
+      <div class="field"><label>กลุ่มเรียน <span class="req">*</span></label><input id="group" required placeholder="เช่น ITD-01"></div>
+      <div class="field"><label>ภาคการศึกษาที่ <span class="req">*</span></label><div class="inline"><input id="semester" required placeholder="ภาค" style="width:85px"><span>/</span><input id="academicYear" required placeholder="ปีการศึกษา" style="width:120px"></div></div>
+    </div></div>
+    <div class="card form-section"><h3 class="section-label">ข้อมูลนักศึกษา</h3><div class="field-grid">
+      <div class="field"><label>ชื่อ–นามสกุลนักศึกษา <span class="req">*</span></label><input id="studentName" required placeholder="ชื่อ นามสกุล"></div>
+      <div class="field"><label>รหัสนักศึกษา <span class="req">*</span></label><input id="studentId" required placeholder="รหัสนักศึกษา"></div>
+      <div class="field"><label>คณะ <span class="req">*</span></label><input id="faculty" required></div>
+      <div class="field"><label>สาขาวิชา <span class="req">*</span></label><input id="major" required></div>
+      <div class="field"><label>ชั้นปี <span class="req">*</span></label><select id="year" required><option value="">เลือกชั้นปี</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      <div class="field"><label>เกรดเฉลี่ยปัจจุบัน</label><input id="gpa" type="number" min="0" max="4" step=".01" placeholder="เช่น 3.25"></div>
+      <div class="field"><label>E-mail <span class="req">*</span></label><div class="inline" style="gap:5px"><input id="studentEmail" required type="text" placeholder="ชื่ออีเมล" style="min-width:0;flex:1"><b>@northbkk.ac.th</b></div></div>
+      <div class="field"><label>โทรศัพท์ <span class="req">*</span></label><input id="phone" required type="tel" placeholder="08xxxxxxxx"></div>
+      <div class="field full"><label>หลักสูตร <span class="req">*</span></label><div class="inline" id="programChoices"><label class="choice"><input type="radio" name="program" value="ปริญญาเอก" required> ปริญญาเอก</label><label class="choice"><input type="radio" name="program" value="ปริญญาโท"> ปริญญาโท</label><label class="choice"><input type="radio" name="program" value="ปริญญาตรี 4 ปี"> ปริญญาตรี 4 ปี</label><label class="choice"><input type="radio" name="program" value="ปริญญาตรี เทียบโอน"> ปริญญาตรี เทียบโอน</label><label class="choice"><input type="radio" name="program" value="ป.บัณฑิต"> ป.บัณฑิต</label></div></div>
+      <div class="field"><label>ภาค <span class="req">*</span></label><select id="studyMode" required><option value="">เลือกภาค</option><option>ปกติ</option><option>สมทบ (เสาร์-อาทิตย์)</option></select></div>
+      <div class="field"><label>วิทยาเขต / ศูนย์ฯ <span class="req">*</span></label><select id="campus" required><option value="">เลือกวิทยาเขต</option><option>วิทยาเขตรังสิต</option><option>วิทยาเขตสะพานใหม่</option></select></div>
+    </div></div>
+    <div class="card form-section"><h3 class="section-label">รายละเอียดการลา</h3><div class="field-grid">
+      <div class="field full"><label>มีความจำเป็น (เหตุผลในการลา) <span class="req">*</span></label><textarea id="reason" required placeholder="โปรดระบุเหตุผลและรายละเอียดความจำเป็นในการลา"></textarea></div>
+      <div class="field full"><label>แนบหลักฐานประกอบ</label><input id="evidence" type="file" multiple><small class="muted">Prototype: เลือกไฟล์เพื่อแสดงชื่อไฟล์แนบ (ยังไม่อัปโหลดขึ้นเซิร์ฟเวอร์)</small><div id="fileNames" class="muted" style="font-size:13px"></div></div>
+      <div class="field"><label>จึงขออนุญาตลา <span class="req">*</span></label><select id="leaveFor" required><option value="">เลือกประเภทการลา</option><option>ลาป่วย</option><option>ลากิจ</option></select></div>
+      <div class="field"><label>มีกำหนด (จำนวนวัน) <span class="req">*</span></label><input id="duration" type="number" min="1" required placeholder="จำนวนวัน"></div>
+      <div class="field"><label>ตั้งแต่วันที่ <span class="req">*</span></label><input id="startDate" type="date" required></div>
+      <div class="field"><label>ถึงวันที่ <span class="req">*</span></label><input id="endDate" type="date" required></div>
+      <div class="field full"><label>ลงชื่อ (พิมพ์ชื่อ–นามสกุลนักศึกษา) <span class="req">*</span></label><input id="signature" required placeholder="ชื่อ นามสกุลนักศึกษา"></div>
+    </div></div>
+    <div class="actions"><button type="reset" class="btn secondary">ล้างข้อมูล</button><button type="button" class="btn primary" onclick="buildPreview()">ยืนยันข้อมูลและดูแบบฟอร์ม →</button></div>
+  </form>
+</section>
+<section id="page-preview" class="hidden">
+  <h1 class="page-title">ตรวจสอบแบบฟอร์มใบลาเรียน</h1><p class="page-sub">โปรดตรวจสอบความถูกต้องก่อนส่งคำร้องเข้าระบบ</p>
+  <div class="steps"><span class="step">1 กรอกข้อมูล</span><span class="step active">2 ตรวจสอบแบบฟอร์ม</span><span class="step">3 ส่งคำร้อง</span></div>
+  <div id="documentPreview" class="doc"></div>
+  <div class="doc-actions"><button class="btn secondary" onclick="showPage('leave')">← กลับไปแก้ไข</button><button class="btn primary" onclick="submitRequest()">ส่งเอกสารลงระบบ</button></div>
+</section>
+<section id="page-status" class="hidden">
+  <h1 class="page-title">สถานะการลาเรียน</h1><p class="page-sub">ติดตามผลการพิจารณาคำร้องและดาวน์โหลดเอกสาร</p>
+  <div id="statusContent"></div>
+</section>
+<section id="page-detail" class="hidden">
+  <h1 class="page-title">รายละเอียดคำร้อง</h1><p class="page-sub">รายละเอียดและประวัติการพิจารณา</p><div id="detailContent"></div>
+</section>
+<section id="page-calendar" class="hidden">
+  <h1 class="page-title">ปฏิทินการลาเรียน</h1><p class="page-sub">แสดงช่วงวันที่ยื่นคำร้องลาเรียน</p><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><button class="btn secondary" onclick="changeMonth(-1)">←</button><b id="monthLabel"></b><button class="btn secondary" onclick="changeMonth(1)">→</button></div><div id="calendarGrid" class="calendar"></div></div><div class="muted" style="font-size:13px">* แสดงรายการคำร้องใน Prototype เท่านั้น</div>
+</section>
+<section id="page-days" class="hidden">
+  <h1 class="page-title">จำนวนวันลาเรียน</h1><p class="page-sub">สรุปจำนวนวันลาตามสถานะคำร้อง</p><div class="grid stats"><div class="stat"><div class="label">วันลาที่ส่งคำร้อง</div><div class="num" id="daysRequested">0</div></div><div class="stat"><div class="label">วันลาที่อนุมัติ</div><div class="num" id="daysApproved">0</div></div><div class="stat"><div class="label">วันลาที่รออนุมัติ</div><div class="num" id="daysWaiting">0</div></div><div class="stat"><div class="label">วันลาที่ไม่อนุมัติ</div><div class="num" id="daysRejected">0</div></div></div><div class="card"><h3>รายละเอียดวันลา</h3><div id="daysTable"></div></div></section>
+</main></div>
+<footer>มหาวิทยาลัยนอร์ทกรุงเทพ | ระบบลาเรียนออนไลน์ Prototype | NBU-F-21-019</footer>
+<script>
+let currentUser='',requests=[],draft=null,calendarDate=new Date();
+const pages=['home','login','manual','dashboard','leave','preview','status','detail','calendar','days'];
+function showPage(p){
+  if(p==='logout'){logout();return}
+  pages.forEach(x=>document.getElementById('page-'+x)?.classList.toggle('hidden',x!==p));
+  document.getElementById('topCaption').textContent=({home:'หน้าหลัก',login:'เข้าสู่ระบบ',manual:'ดาวน์โหลดคู่มือการลาเรียน',dashboard:'หน้าหลัก',leave:'ลาเรียน',preview:'ตรวจสอบแบบฟอร์ม',status:'สถานะการลาเรียน',detail:'รายละเอียดคำร้อง',calendar:'ปฏิทิน',days:'จำนวนวันลาเรียน'})[p]||'ระบบบริการการศึกษา';
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===p || (p==='preview'&&b.dataset.page==='leave') || (p==='detail'&&b.dataset.page==='status')));
+  if(p==='dashboard')renderDashboard();if(p==='status')renderStatus();if(p==='calendar')renderCalendar();if(p==='days')renderDays();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function login(){
+ const email=document.getElementById('loginEmail').value.trim().toLowerCase(),pass=document.getElementById('loginPassword').value;
+ if(!/^[^@\s]+@northbkk\.ac\.th$/.test(email)||!pass){document.getElementById('loginError').textContent='กรุณากรอกอีเมล @northbkk.ac.th และรหัสผ่าน';return}
+ currentUser=email;document.getElementById('navPublic').classList.add('hidden');document.getElementById('navStudent').classList.remove('hidden');document.getElementById('sideUser').classList.remove('hidden');document.getElementById('sideUser').textContent='ผู้ใช้งาน: '+email;document.getElementById('welcomeName').textContent='ผู้ใช้งาน: '+email;showPage('dashboard');
+}
+function logout(){currentUser='';document.getElementById('navPublic').classList.remove('hidden');document.getElementById('navStudent').classList.add('hidden');document.getElementById('sideUser').classList.add('hidden');showPage('home')}
+function dateBE(v){if(!v)return '—';let d=new Date(v+'T00:00:00');return `${d.getDate().toString().padStart(2,'0')}/${(d.getMonth()+1).toString().padStart(2,'0')}/${d.getFullYear()+543}`}
+function todayISO(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+document.getElementById('requestDate').value=todayISO();
+document.getElementById('evidence').addEventListener('change',e=>document.getElementById('fileNames').textContent=[...e.target.files].map(f=>f.name).join(', '));
+function buildPreview(){
+ const start=document.getElementById('startDate').value;
+ const end=document.getElementById('endDate').value;
+ // โหมดทดสอบ: ไม่บังคับกรอกครบทุกช่อง
+ if(start && end && end<start){alert('วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มลา');return}
+ const get=id=>(document.getElementById(id)?.value ?? '').trim();
+ const leaveType=document.querySelector('[name=leaveType]:checked');
+ const program=document.querySelector('[name=program]:checked');
+ draft={id:'NBU-'+Date.now().toString().slice(-7),requestDate:get('requestDate'),type:leaveType?.value||'ยังไม่ได้เลือก',teacher:get('teacher'),course:get('course'),group:get('group'),semester:get('semester'),academicYear:get('academicYear'),name:get('studentName'),studentId:get('studentId'),faculty:get('faculty'),major:get('major'),year:get('year'),gpa:get('gpa'),email:get('studentEmail')?(get('studentEmail')+'@northbkk.ac.th'):'—',phone:get('phone'),program:program?.value||'ยังไม่ได้เลือก',mode:get('studyMode'),campus:get('campus'),reason:get('reason'),files:[...document.getElementById('evidence').files].map(x=>x.name),leaveFor:get('leaveFor'),duration:get('duration'),start,end,signature:get('signature'),status:'pending',rejectReason:'',approvals:{activity:'',advisor:'',teacher:''},created:new Date().toLocaleString('th-TH')};
+ renderDocument(draft);
+ showPage('preview');
+}
+
+function safe(s){return String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderDocument(r){
+ const fileText=r.files.length?r.files.join(', '):'ไม่มี';
+ document.getElementById('documentPreview').innerHTML=`
+ <div class="doc-head"><strong>มหาวิทยาลัยนอร์ทกรุงเทพ</strong><span>NORTH BANGKOK UNIVERSITY</span><div style="font-size:18px;font-weight:600;margin-top:8px">ใบลาเรียน</div></div>
+ <div class="docrow" style="text-align:right">วันที่ <span class="docline">${dateBE(r.requestDate)}</span></div>
+ <div class="docrow">เรื่อง　ขอลา　☐ ลาป่วย ${r.type==='ลาป่วย'?'☑':'☐'}　☐ ลากิจ ${r.type==='ลากิจ'?'☑':''}</div>
+ <div class="docrow">เรียน　อาจารย์ <span class="docline">${safe(r.teacher)}</span> ผู้สอนวิชา <span class="docline">${safe(r.course)}</span> กลุ่มเรียน <span class="docline">${safe(r.group)}</span> ภาคการศึกษาที่ <span class="docline">${safe(r.semester)}/${safe(r.academicYear)}</span></div>
+ <div class="docrow">ข้าพเจ้า <span class="docline" style="min-width:260px">${safe(r.name)}</span> รหัสนักศึกษา <span class="docline">${safe(r.studentId)}</span></div>
+ <div class="docrow">คณะ <span class="docline">${safe(r.faculty)}</span> สาขาวิชา <span class="docline">${safe(r.major)}</span> ชั้นปีที่ <span class="docline">${safe(r.year)}</span> เกรดเฉลี่ยปัจจุบัน <span class="docline">${safe(r.gpa||'—')}</span></div>
+ <div class="docrow">E-mail <span class="docline">${safe(r.email)}</span> โทรศัพท์ <span class="docline">${safe(r.phone)}</span></div>
+ <div class="docrow">หลักสูตร　${['ปริญญาเอก','ปริญญาโท','ปริญญาตรี 4 ปี','ปริญญาตรี เทียบโอน','ป.บัณฑิต'].map(x=>(r.program===x?'☑':'☐')+' '+x).join('　')}</div>
+ <div class="docrow">ภาค　${r.mode==='ปกติ'?'☑':'☐'} ปกติ　${r.mode!=='ปกติ'?'☑':'☐'} สมทบ (ส-อา)　วิทยาเขต/ศูนย์ฯ <span class="docline">${safe(r.campus)}</span></div>
+ <div class="docrow">มีความจำเป็น ${safe(r.reason)}</div>
+ <div class="docrow">โดยแนบหลักฐานประกอบ คือ ${safe(fileText)}</div>
+ <div class="docrow">จึงขออนุญาตลา <span class="docline">${safe(r.leaveFor)}</span> มีกำหนด <span class="docline">${safe(r.duration)}</span> วัน ตั้งแต่วันที่ <span class="docline">${dateBE(r.start)}</span> ถึงวันที่ <span class="docline">${dateBE(r.end)}</span></div>
+ <div class="docrow" style="text-align:right;margin-top:28px">จึงเรียนมาเพื่อโปรดพิจารณา<br><br>ลงชื่อ <span class="docline">${safe(r.signature)}</span> นักศึกษา</div>
+ <div class="doc-section"><div class="approval-grid">
+ <div class="approval-box"><h4>1. ความเห็นอาจารย์ผู้ควบคุมกิจกรรม (ถ้ามี)</h4><p>${safe(r.approvals.activity||'')}</p><p></p>ลงชื่อ ........................................ (ตัวบรรจง)<br>วันที่ ........................................</div>
+ <div class="approval-box"><h4>2. ความเห็นอาจารย์ที่ปรึกษา</h4><p>${safe(r.approvals.advisor||'')}</p><p></p>ลงชื่อ ........................................ (ตัวบรรจง)<br>วันที่ ........................................</div>
+ <div class="approval-box wide"><h4>3. ความเห็นอาจารย์ผู้สอน</h4><p>${safe(r.approvals.teacher||'')}</p><p></p>ลงชื่อ ........................................<br>วันที่ ........................................</div>
+ </div></div>
+ <div style="font-size:11px;color:#555;border-top:1px solid #aaa;margin-top:20px;padding-top:8px">Effective Date: 03/05/2016　ทะเบียนและวัดผล : NBU-F-21-019 Issue 4</div>`;
+}
+function submitRequest(){if(!draft)return;requests.unshift(draft);draft=null;updateBadges();showPage('dashboard');alert('ส่งคำร้องลงระบบเรียบร้อยแล้ว (จำลอง)');}
+function badgeFor(s){return s==='approved'?'<span class="status approved">อนุมัติแล้ว</span>':s==='rejected'?'<span class="status rejected">ไม่อนุมัติ</span>':s==='cancelled'?'<span class="status cancelled">ยกเลิกแล้ว</span>':'<span class="status pending">รอการอนุมัติ</span>'}
+function renderDashboard(){
+ document.getElementById('statAll').textContent=requests.length;document.getElementById('statPending').textContent=requests.filter(r=>r.status==='pending').length;document.getElementById('statApproved').textContent=requests.filter(r=>r.status==='approved').length;document.getElementById('statDays').textContent=requests.filter(r=>r.status==='approved').reduce((a,r)=>a+Number(r.duration),0);
+ const el=document.getElementById('recentList');if(!requests.length){el.className='empty';el.textContent='ยังไม่มีรายการคำร้อง';return}el.className='table-wrap';el.innerHTML=tableHTML(requests.slice(0,4));
+}
+function tableHTML(arr){return `<table><thead><tr><th>เลขที่คำร้อง</th><th>ประเภท</th><th>วันที่ลา</th><th>จำนวนวัน</th><th>สถานะ</th><th></th></tr></thead><tbody>${arr.map(r=>`<tr><td>${r.id}</td><td>${r.type}</td><td>${dateBE(r.start)} - ${dateBE(r.end)}</td><td>${r.duration}</td><td>${badgeFor(r.status)}</td><td><button class="btn outline" onclick="openDetail('${r.id}')">ดูรายละเอียด</button></td></tr>`).join('')}</tbody></table>`}
+function renderStatus(){
+ const el=document.getElementById('statusContent');if(!requests.length){el.innerHTML='<div class="card empty">ยังไม่มีคำร้องลาเรียนในระบบ</div>';return}
+ el.innerHTML=`<div class="card"><div class="table-wrap">${tableHTML(requests)}</div></div><div class="notice warn">โหมดสาธิต: ใช้ปุ่มจำลองการพิจารณาเพื่อทดลองสถานะอนุมัติ/ไม่อนุมัติ แทนการเชื่อมต่อบัญชีอาจารย์จริง</div>`+
+ requests.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b>${r.id} · ${r.type}</b>${badgeFor(r.status)}</div><p class="muted">ยื่นเมื่อ ${r.created} · ลา ${dateBE(r.start)} ถึง ${dateBE(r.end)}</p><div class="actions"><button class="btn outline" onclick="openDetail('${r.id}')">ดูรายละเอียด</button>${r.status==='approved'?`<button class="btn success" onclick="downloadApproved('${r.id}')">ดาวน์โหลดใบลาที่อนุมัติแล้ว</button>`:''}${r.status==='pending'?`<button class="btn secondary" onclick="simulateDecision('${r.id}','approved')">จำลองอนุมัติ</button><button class="btn danger" onclick="simulateDecision('${r.id}','rejected')">จำลองไม่อนุมัติ</button>`:''}</div>${r.status==='rejected'?`<p style="color:#a62c3b">เหตุผล: ${safe(r.rejectReason)}</p>`:''}</div>`).join('');
+}
+function openDetail(id){let r=requests.find(x=>x.id===id);if(!r)return;showPage('detail');document.getElementById('detailContent').innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap"><h3>${r.id}</h3>${badgeFor(r.status)}</div><p><b>ประเภท:</b> ${r.type}　<b>อาจารย์:</b> ${safe(r.teacher)}</p><p><b>รายวิชา:</b> ${safe(r.course)}　<b>กลุ่มเรียน:</b> ${safe(r.group)}</p><p><b>ช่วงวันที่ลา:</b> ${dateBE(r.start)} - ${dateBE(r.end)} (${r.duration} วัน)</p><p><b>เหตุผล:</b> ${safe(r.reason)}</p>${r.status==='rejected'?`<div class="notice warn">เหตุผลที่ไม่อนุมัติ: ${safe(r.rejectReason)}</div>`:''}<h4>ลำดับการพิจารณา</h4><ol><li>ส่งคำร้องเข้าระบบ — เรียบร้อย</li><li>อาจารย์ผู้ควบคุมกิจกรรม — ${r.approvals.activity||'รอดำเนินการ'}</li><li>อาจารย์ที่ปรึกษา — ${r.approvals.advisor||'รอดำเนินการ'}</li><li>อาจารย์ผู้สอน — ${r.status==='approved'?'อนุมัติแล้ว':r.status==='rejected'?'ไม่อนุมัติ':'รอการพิจารณา'}</li></ol><div class="actions"><button class="btn secondary" onclick="showPage('status')">กลับหน้าสถานะ</button>${r.status==='approved'?`<button class="btn success" onclick="downloadApproved('${r.id}')">ดาวน์โหลดเอกสารที่อนุมัติแล้ว</button>`:''}</div></div>`}
+function simulateDecision(id,status){let r=requests.find(x=>x.id===id);if(!r)return;if(status==='rejected'){let reason=prompt('ระบุเหตุผลที่ไม่อนุมัติ:');if(!reason)return;r.rejectReason=reason;r.status='rejected';r.approvals.teacher='ไม่อนุมัติ: '+reason}else{r.status='approved';r.approvals.activity='รับทราบ';r.approvals.advisor='เห็นควรอนุมัติ';r.approvals.teacher='อนุมัติ';}updateBadges();renderStatus();alert(status==='approved'?'จำลองการอนุมัติเรียบร้อย':'จำลองการไม่อนุมัติเรียบร้อย')}
+function updateBadges(){let has=requests.length>0;['badgeStatus','badgeCalendar','badgeDays'].forEach(id=>document.getElementById(id).classList.toggle('hidden',!has));document.getElementById('badgeStatus').textContent=requests.filter(r=>r.status==='pending').length||'✓'}
+function downloadApproved(id){let r=requests.find(x=>x.id===id);if(!r)return;renderDocument(r);let content='<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>ใบลาเรียน '+r.id+'</title><style>body{font-family:Sarabun,Arial;padding:30px;line-height:1.8}.doc{max-width:850px;margin:auto}.doc-head{text-align:center}.doc-head strong{display:block;color:#182d79;font-size:22px}.docrow{margin:10px 0}.docline{border-bottom:1px dotted #555;display:inline-block;min-width:90px;padding:0 5px}.doc-section{border-top:1px solid #444;margin-top:24px;padding-top:12px}.approval-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.approval-box{min-height:130px}.approval-box.wide{grid-column:1/-1}.approval-box p{border-bottom:1px dotted #555;min-height:25px}.doc-actions{display:none}</style></head><body><div class="doc">'+document.getElementById('documentPreview').innerHTML+'</div><p>เอกสารจำลองสำหรับ Prototype — ${r.id}</p></body></html>';let blob=new Blob([content],{type:'text/html;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ใบลาเรียน_'+r.id+'_อนุมัติแล้ว.html';a.click();URL.revokeObjectURL(a.href)}
+function renderDays(){let sum=f=>requests.filter(f).reduce((a,r)=>a+Number(r.duration),0);document.getElementById('daysRequested').textContent=sum(()=>true);document.getElementById('daysApproved').textContent=sum(r=>r.status==='approved');document.getElementById('daysWaiting').textContent=sum(r=>r.status==='pending');document.getElementById('daysRejected').textContent=sum(r=>r.status==='rejected');document.getElementById('daysTable').innerHTML=requests.length?tableHTML(requests):'<div class="empty">ยังไม่มีข้อมูลวันลา</div>'}
+function renderCalendar(){let y=calendarDate.getFullYear(),m=calendarDate.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0);document.getElementById('monthLabel').textContent=first.toLocaleDateString('th-TH',{month:'long',year:'numeric'});let names=['อา','จ','อ','พ','พฤ','ศ','ส'];let out=names.map(n=>`<div class="calday head">${n}</div>`).join('');for(let i=0;i<first.getDay();i++)out+='<div class="calday"></div>';for(let d=1;d<=last.getDate();d++){let iso=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;let ev=requests.filter(r=>r.start<=iso&&r.end>=iso);out+=`<div class="calday ${iso===todayISO()?'today':''}">${d}${ev.map(r=>`<span class="event">${r.type} · ${r.status==='approved'?'อนุมัติ':r.status==='rejected'?'ไม่อนุมัติ':'รอ'}</span>`).join('')}</div>`}document.getElementById('calendarGrid').innerHTML=out}
+function changeMonth(n){calendarDate.setMonth(calendarDate.getMonth()+n);renderCalendar()}
+function downloadManual(){let t='คู่มือระบบลาเรียนออนไลน์\\n1. เข้าสู่ระบบด้วยอีเมล @northbkk.ac.th\\n2. เลือกเมนูลาเรียน กรอกข้อมูลให้ครบ\\n3. ตรวจสอบแบบฟอร์มและส่งคำร้อง\\n4. ติดตามสถานะการลาเรียน\\n5. เมื่ออนุมัติ ดาวน์โหลดเอกสารใบลาเรียน';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='คู่มือการลาเรียน.txt';a.click();URL.revokeObjectURL(a.href)}
+showPage('home');
+</script>
+</body></html>
